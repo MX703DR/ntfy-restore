@@ -1,0 +1,33 @@
+apply plugin: 'com.android.application'
+
+def moduleId = providers.gradleProperty('moduleApplicationId').getOrElse('dev.ntfyrestore.module')
+def useDevelopmentKey = providers.gradleProperty('developmentSigning').getOrElse('false').toBoolean()
+
+android {
+    namespace = 'dev.ntfyrestore.module'
+    compileSdk = 37
+    buildToolsVersion = '37.0.0'
+    defaultConfig {
+        applicationId = moduleId
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 2
+        versionName = '1.1.0'
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+            if (useDevelopmentKey) signingConfig = signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    packaging.resources.merges += 'META-INF/xposed/*'
+}
+
+dependencies {
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}
