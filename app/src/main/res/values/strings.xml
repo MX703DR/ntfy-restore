@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ntfy 订阅恢复</string>
+    <string name="app_description">系统重建订阅服务或移除最近任务后，为 ntfy 补齐缺失的启动动作。仅作用于 ntfy 主进程。</string>
+</resources>
