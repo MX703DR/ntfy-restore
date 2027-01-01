@@ -1,0 +1,29 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = 'com.mx703.ntfyrestore'
+    compileSdk = 37
+    buildToolsVersion = '37.0.0'
+    defaultConfig {
+        applicationId = 'com.mx703.ntfyrestore'
+        minSdk = 26
+        targetSdk = 37
+        versionCode = 3
+        versionName = '1.1.1'
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    packaging.resources.merges += 'META-INF/xposed/*'
+}
+
+dependencies {
+    compileOnly 'io.github.libxposed:api:102.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}
